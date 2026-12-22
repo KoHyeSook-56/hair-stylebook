@@ -1,0 +1,19 @@
+{
+  "auth": { "providers": { "anonymous": true } },
+  "database": { "rules": "database.rules.json" },
+  "hosting": {
+    "public": "dist",
+    "ignore": ["**/.*", "**/node_modules/**"],
+    "rewrites": [{ "source": "**", "destination": "/index.html" }],
+    "headers": [{ "source": "**", "headers": [
+      { "key": "Referrer-Policy", "value": "no-referrer" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" }
+    ] }]
+  },
+  "emulators": {
+    "auth": { "port": 9099 },
+    "database": { "port": 9010 },
+    "ui": { "enabled": false }
+  }
+}
+

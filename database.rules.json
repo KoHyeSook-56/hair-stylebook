@@ -1,0 +1,27 @@
+{
+  "rules": {
+    "books": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid",
+        ".validate": "newData.child('initialized').val() == true",
+        "initialized": { ".validate": "newData.isBoolean()" },
+        "styles": {
+          ".validate": "newData.hasChildren()",
+          "$id": {
+            ".validate": "newData.hasChildren(['title','length','note','photo','liked','createdAt'])",
+            "title": { ".validate": "newData.isString() && newData.val().length <= 40 && newData.val().length > 0" },
+            "length": { ".validate": "newData.val() == '숏컷' || newData.val() == '단발' || newData.val() == '미디엄' || newData.val() == '롱'" },
+            "note": { ".validate": "newData.isString() && newData.val().length <= 600 && newData.val().length > 0" },
+            "photo": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9 && newData.val() % 1 == 0" },
+            "liked": { ".validate": "newData.isBoolean()" },
+            "createdAt": { ".validate": "newData.isNumber() && (!data.exists() || newData.val() == data.val())" },
+            "$other": { ".validate": false }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
+
