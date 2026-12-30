@@ -8,6 +8,7 @@
     "build": "vite build",
     "test": "node --test tests/styles.test.js",
     "test:e2e": "playwright test",
+    "evidence": "node tests/deployment.mjs",
     "dev:emulator": "vite --mode emulator --host 127.0.0.1 --strictPort"
   },
   "dependencies": {
